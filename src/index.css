@@ -1,29 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #0F172A;
-  --color-card: #1E293B;
-  --color-border-subtle: #334155;
-  --color-text-primary: #F8FAFC;
-  --color-text-body: #CBD5E1;
-  --color-violet: #A78BFA;
-  --color-cyan: #22D3EE;
-  --color-mint: #34D399;
-  --color-amber: #FBBF24;
-  --color-rose: #FB7185;
-  --color-sky: #38BDF8;
+  --color-navy: #111827;
+  --color-navy-card: #161F33;
+  --color-purple: #7C3AED;
+  --color-blue: #2563EB;
+  --color-cyan: #06B6D4;
+  --color-pink: #EC4899;
+  --color-orange: #F97316;
+  --color-yellow: #FACC15;
+  --color-emerald: #10B981;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-canvas);
-  color: var(--color-text-body);
+  background-color: var(--color-navy);
+  color: #F8FAFC;
+  overflow-x: clip;
 }
 
 :where(a, button):focus-visible {
   outline: 2px solid var(--color-cyan);
   outline-offset: 2px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.04);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlow 9s ease-in-out 2s infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-gradient {
+    animation: none;
+  }
 }
